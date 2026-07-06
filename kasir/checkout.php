@@ -85,93 +85,95 @@ if (isset($_POST['checkout'])) {
 <html lang="id">
 
 <head>
-  <meta charset="UTF-8">
-  <title>Checkout</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/kasir/checkout.css">
 </head>
 
 <body>
-  <nav class="navbar">
-    <div class="nav-brand"><strong>Checkout</strong></div>
-    <div class="nav-links">
-      <a href="keranjang.php" class="nav-link">
-        <i class="fas fa-arrow-left"></i> Kembali ke Keranjang
-      </a>
+    <nav class="navbar">
+        <div class="nav-brand"><strong>Checkout</strong></div>
+        <div class="nav-links">
+            <a href="keranjang.php" class="nav-link">
+                <i class="fas fa-arrow-left"></i> Kembali ke Keranjang
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Checkout Pesanan</h1>
+
+        <div class="checkout-layout">
+            <div class="order-summary">
+                <h2>Ringkasan Pesanan</h2>
+                <div class="items-list">
+                    <?php foreach ($items as $item): ?>
+                    <div class="order-item">
+                        <div class="item-info">
+                            <h4><?= htmlspecialchars($item['nama_produk']); ?></h4>
+                            <p class="item-price">Rp<?= number_format($item['harga_produk'], 0, ',', '.'); ?> x
+                                <?= $item['jumlah']; ?></p>
+                        </div>
+                        <div class="item-subtotal">
+                            Rp<?= number_format($item['subtotal'], 0, ',', '.'); ?>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="order-total">
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span class="total-amount">Rp<?= number_format($total, 0, ',', '.'); ?></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <div class="payment-card">
+                    <h2>Informasi Pembayaran</h2>
+                    <form method="post" class="payment-form">
+                        <div class="form-group">
+                            <label for="metode">Metode Pembayaran:</label>
+                            <select name="metode" id="metode" required class="form-select">
+                                <option value="Cash">Cash</option>
+                                <option value="Transfer">Transfer Bank</option>
+                                <option value="E-Wallet">E-Wallet</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bayar">Jumlah Bayar:</label>
+                            <input type="number" name="bayar" id="bayar" min="1" required class="form-input"
+                                placeholder="Masukkan jumlah bayar">
+                        </div>
+
+                        <div class="payment-preview">
+                            <div class="preview-item">
+                                <span>Total:</span>
+                                <span id="preview-total">Rp<?= number_format($total, 0, ',', '.'); ?></span>
+                            </div>
+                            <div class="preview-item">
+                                <span>Bayar:</span>
+                                <span id="preview-bayar">Rp0</span>
+                            </div>
+                            <div class="preview-item kembalian">
+                                <span>Kembalian:</span>
+                                <span id="preview-kembalian">Rp0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" name="checkout" class="checkout-btn">
+                            <i class="fas fa-credit-card"></i> Konfirmasi Checkout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-  </nav>
 
-  <div class="container">
-    <h1 class="page-title">Checkout Pesanan</h1>
-
-    <div class="checkout-layout">
-      <div class="order-summary">
-        <h2>Ringkasan Pesanan</h2>
-        <div class="items-list">
-          <?php foreach ($items as $item): ?>
-            <div class="order-item">
-              <div class="item-info">
-                <h4><?= htmlspecialchars($item['nama_produk']); ?></h4>
-                <p class="item-price">Rp<?= number_format($item['harga_produk'], 0, ',', '.'); ?> x <?= $item['jumlah']; ?></p>
-              </div>
-              <div class="item-subtotal">
-                Rp<?= number_format($item['subtotal'], 0, ',', '.'); ?>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-
-        <div class="order-total">
-          <div class="total-row">
-            <span>Total:</span>
-            <span class="total-amount">Rp<?= number_format($total, 0, ',', '.'); ?></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="payment-section">
-        <div class="payment-card">
-          <h2>Informasi Pembayaran</h2>
-          <form method="post" class="payment-form">
-            <div class="form-group">
-              <label for="metode">Metode Pembayaran:</label>
-              <select name="metode" id="metode" required class="form-select">
-                <option value="Cash">Cash</option>
-                <option value="Transfer">Transfer Bank</option>
-                <option value="E-Wallet">E-Wallet</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="bayar">Jumlah Bayar:</label>
-              <input type="number" name="bayar" id="bayar" min="1" required
-                class="form-input" placeholder="Masukkan jumlah bayar">
-            </div>
-
-            <div class="payment-preview">
-              <div class="preview-item">
-                <span>Total:</span>
-                <span id="preview-total">Rp<?= number_format($total, 0, ',', '.'); ?></span>
-              </div>
-              <div class="preview-item">
-                <span>Bayar:</span>
-                <span id="preview-bayar">Rp0</span>
-              </div>
-              <div class="preview-item kembalian">
-                <span>Kembalian:</span>
-                <span id="preview-kembalian">Rp0</span>
-              </div>
-            </div>
-
-            <button type="submit" name="checkout" class="checkout-btn">
-              <i class="fas fa-credit-card"></i> Konfirmasi Checkout
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="../assets/js/kasir/checkout.js"></script>
+    <script src="../assets/js/kasir/checkout.js"></script>
 </body>
 
 </html>
